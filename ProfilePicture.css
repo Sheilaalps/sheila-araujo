@@ -1,0 +1,51 @@
+.profile-picture-container {
+  position: relative;
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  margin: 0;
+  z-index: 1;
+  flex: 1; /* Faz com que a imagem ocupe o espaço disponível sem "esmagar" */
+  /* Adiciona um padding para garantir que o blur glow não seja cortado */
+  padding: 10px;
+}
+
+/* Efeito de brilho desfocado (Blur) atrás da foto para um look profissional */
+.profile-picture-container::after {
+  content: '';
+  position: absolute;
+  /* Ajusta o tamanho e posição para o blur ficar mais centralizado e envolvente */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centraliza o pseudo-elemento */
+  width: 90%; /* Aumenta a largura para cobrir mais área */
+  height: 90%; /* Aumenta a altura para cobrir mais área */
+  max-width: 450px; /* Limita o tamanho máximo do blur */
+  max-height: 450px; /* Limita o tamanho máximo do blur */
+  border-radius: 50%; /* Faz o blur ser circular */
+  /* Fundo do blur, usando a cor primária */
+  background: var(--primary, #64ffda);
+  filter: blur(80px); /* O efeito de blur que você pediu */
+  opacity: 0.25;
+  z-index: -1;
+}
+
+.profile-picture {
+  width: 100%;
+  max-width: 380px; 
+  max-height: 60vh; /* Usa altura relativa à tela para melhor ajuste */
+  height: auto;
+  object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+  /* Remove bordas e sombras para permitir o efeito de degrade */
+  /* border-radius: 12px; */
+  /* border: 1px solid rgba(255, 255, 255, 0.1); */
+  /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Efeito de blur/degrade nas bordas da imagem */
+  mask-image: radial-gradient(ellipse at center, black 60%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 90%); /* Para compatibilidade com navegadores WebKit */
+}
+
+.profile-picture:hover {
+  transform: scale(1.05); /* Efeito de zoom ao passar o mouse */
+}

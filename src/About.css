@@ -1,0 +1,11 @@
+.about {
+  padding: 80px 10%;
+  background: var(--bg-dark);
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+.about-text p { margin-bottom: 1.5rem; color: var(--text-dim); font-size: 1.2rem; line-height: 1.6; }
